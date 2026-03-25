@@ -1,0 +1,60 @@
+---
+import ArticleCard from './ArticleCard.astro';
+
+interface Article {
+  id: string;
+  data: {
+    title: string;
+    description: string;
+    author: string;
+    pubDate: Date;
+    category: string;
+    readTime: string;
+  };
+}
+interface Props {
+  articles: Article[];
+}
+const { articles } = Astro.props;
+---
+{articles.length > 0 && (
+  <div class="related-section">
+    <h3>Related Articles</h3>
+    <div class="related-grid">
+      {articles.map(article => (
+        <ArticleCard
+          title={article.data.title}
+          description={article.data.description}
+          author={article.data.author}
+          pubDate={article.data.pubDate}
+          category={article.data.category}
+          readTime={article.data.readTime}
+          slug={article.id}
+        />
+      ))}
+    </div>
+  </div>
+)}
+
+<style>
+  .related-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--ink-10);
+  }
+  .related-section h3 {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+  }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  @media (max-width: 640px) {
+    .related-grid { grid-template-columns: 1fr; }
+  }
+</style>

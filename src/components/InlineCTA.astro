@@ -1,0 +1,44 @@
+---
+interface Props {
+  problem: string;
+  solution: string;
+}
+const { problem, solution } = Astro.props;
+---
+<div class="inline-cta">
+  <p>{problem} {solution}</p>
+  <a href="https://vryfid.com" class="cta-link" target="_blank" rel="noopener noreferrer">Learn more about VryfID →</a>
+</div>
+
+<style>
+  .inline-cta {
+    background: var(--accent-wash);
+    border: 1px solid #d0dff0;
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+  }
+  .inline-cta p {
+    font-size: 0.95rem;
+    color: var(--ink-80);
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+  }
+  .cta-link {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 0.5rem 1.25rem;
+    background: var(--white);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    transition: all 0.15s;
+  }
+  .cta-link:hover {
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+  }
+</style>

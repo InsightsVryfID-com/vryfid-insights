@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedArticle from '../components/FeaturedArticle.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import CategoryNav from '../components/CategoryNav.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { getCollection } from 'astro:content';
+
+const allArticles = await getCollection('articles');
+const sorted = allArticles.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const featured = sorted.find(a => a.data.featured);
+const rest = sorted.filter(a => a !== featured);
+const firstBatch = rest.slice(0, 6);
+const secondBatch = rest.slice(6);
+---
+<BaseLayout title="VryfID Insights — Rental Fraud Prevention & Tenant Screening Research">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Rental Intelligence</span>
+      <h1>Real estate moves fast. Fraud moves <em>faster.</em></h1>
+      <p class="hero-sub">Research-driven analysis on rental fraud, tenant screening, and real estate security — from the team building the tools to stop it.</p>
+    </div>
+  </section>
+
+  <!-- Category Filter -->
+  <section class="container">
+    <CategoryNav />
+  </section>
+
+  <!-- Featured -->
+  {featured && (
+    <section class="container">
+      <FeaturedArticle
+        title={featured.data.title}
+        description={featured.data.description}
+        author={featured.data.author}
+        pubDate={featured.data.pubDate}
+        category={featured.data.category}
+        readTime={featured.data.readTime}
+        slug={featured.id}
+      />
+    </section>
+  )}
+
+  <!-- Article Grid -->
+  <section class="container">
+    <div class="article-grid">
+      {firstBatch.map(article => (
+        <div data-article-category={article.data.category}>
+          <ArticleCard
+            title={article.data.title}
+            description={article.data.description}
+            author={article.data.author}
+            pubDate={article.data.pubDate}
+            category={article.data.category}
+            readTime={article.data.readTime}
+            slug={article.id}
+          />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Mid-page CTA -->
+  <section class="mid-cta">
+    <div class="container mid-cta-inner">
+      <h2>Stop fraud before it starts.</h2>
+      <p>VryfID verifies the identity of renters, landlords, and agents — in minutes, not days.</p>
+      <a href="https://vryfid.com" class="mid-cta-btn" target="_blank" rel="noopener noreferrer">Explore VryfID →</a>
+    </div>
+  </section>
+
+  <!-- More articles -->
+  {secondBatch.length > 0 && (
+    <section class="container" style="padding-top: 3rem;">
+      <h2 class="section-heading">More Articles</h2>
+      <div class="article-grid">
+        {secondBatch.map(article => (
+          <div data-article-category={article.data.category}>
+            <ArticleCard
+              title={article.data.title}
+              description={article.data.description}
+              author={article.data.author}
+              pubDate={article.data.pubDate}
+              category={article.data.category}
+              readTime={article.data.readTime}
+              slug={article.id}
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Newsletter -->
+  <section class="container">
+    <Newsletter />
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 4rem 0 3rem;
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    line-height: 1.1;
+    max-width: 700px;
+    margin: 0 auto 1rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--ink-60);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .section-heading {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .mid-cta {
+    background: linear-gradient(135deg, #0c1a2e 0%, #1a3f6b 50%, #2563a8 100%);
+    padding: 4rem 0;
+    margin: 3rem 0;
+    text-align: center;
+  }
+  .mid-cta-inner h2 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  .mid-cta-inner p {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+  }
+  .mid-cta-btn {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--accent);
+    background: var(--white);
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .mid-cta-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    text-decoration: none;
+  }
+
+  @media (max-width: 1024px) {
+    .article-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .article-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+    .hero { padding: 2.5rem 0 2rem; }
+  }
+</style>

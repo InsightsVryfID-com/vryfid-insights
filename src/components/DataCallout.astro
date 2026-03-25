@@ -1,0 +1,41 @@
+---
+interface Props {
+  stat: string;
+  label: string;
+  source?: string;
+}
+const { stat, label, source } = Astro.props;
+---
+<div class="data-callout">
+  <div class="callout-stat">{stat}</div>
+  <div class="callout-label">{label}</div>
+  {source && <div class="callout-source">{source}</div>}
+</div>
+
+<style>
+  .data-callout {
+    background: var(--white);
+    border: 1px solid var(--ink-10);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0;
+    text-align: center;
+  }
+  .callout-stat {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .callout-label {
+    font-size: 0.95rem;
+    color: var(--ink-80);
+    line-height: 1.4;
+  }
+  .callout-source {
+    font-size: 0.75rem;
+    color: var(--ink-40);
+    margin-top: 0.5rem;
+  }
+</style>

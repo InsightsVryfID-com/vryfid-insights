@@ -1,0 +1,96 @@
+---
+const categories = [
+  { label: 'All', value: '' },
+  { label: 'Fraud Alerts', value: 'fraud-alert' },
+  { label: 'Screening Guides', value: 'screening' },
+  { label: 'How-To Guides', value: 'guide' },
+  { label: 'Market Reports', value: 'market-intel' },
+  { label: 'Legal & Compliance', value: 'legal' },
+  { label: 'Data & Research', value: 'research' },
+];
+---
+<div class="category-nav">
+  {categories.map(cat => (
+    <button
+      class="cat-tab"
+      data-category={cat.value}
+      aria-pressed="false"
+    >
+      {cat.label}
+    </button>
+  ))}
+</div>
+
+<style>
+  .category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .cat-tab {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-60);
+    background: var(--white);
+    border: 1px solid var(--ink-10);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .cat-tab:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .cat-tab[aria-pressed="true"],
+  .cat-tab.active {
+    background: var(--accent);
+    color: var(--white);
+    border-color: var(--accent);
+  }
+</style>
+
+<script>
+  const tabs = document.querySelectorAll('.cat-tab');
+  const cards = document.querySelectorAll('[data-article-category]');
+
+  // Check URL param
+  const params = new URLSearchParams(window.location.search);
+  const initialCat = params.get('cat') || '';
+
+  tabs.forEach(tab => {
+    const cat = (tab as HTMLElement).dataset.category || '';
+    if (cat === initialCat) {
+      tab.setAttribute('aria-pressed', 'true');
+      tab.classList.add('active');
+    }
+
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => { t.setAttribute('aria-pressed', 'false'); t.classList.remove('active'); });
+      tab.setAttribute('aria-pressed', 'true');
+      tab.classList.add('active');
+
+      const selected = (tab as HTMLElement).dataset.category || '';
+      cards.forEach(card => {
+        const el = card as HTMLElement;
+        if (!selected || el.dataset.articleCategory === selected) {
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Apply initial filter
+  if (initialCat) {
+    cards.forEach(card => {
+      const el = card as HTMLElement;
+      if (el.dataset.articleCategory !== initialCat) {
+        el.style.display = 'none';
+      }
+    });
+  }
+</script>

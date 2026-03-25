@@ -1,0 +1,129 @@
+---
+const topics = [
+  { label: 'Fraud Alerts', href: '/?cat=fraud-alert' },
+  { label: 'Screening Guides', href: '/?cat=screening' },
+  { label: 'Market Intel', href: '/?cat=market-intel' },
+  { label: 'Legal & Compliance', href: '/?cat=legal' },
+  { label: 'Data & Research', href: '/?cat=research' },
+];
+const company = [
+  { label: 'VryfID.com', href: 'https://vryfid.com' },
+  { label: 'Get Started', href: 'https://vryfid.com' },
+  { label: 'About', href: 'https://vryfid.com' },
+];
+const social = [
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/gabe-einhorn-55b74822b' },
+  { label: 'Instagram', href: 'https://instagram.com/gabe_einhorn' },
+];
+---
+<footer class="site-footer">
+  <div class="footer-inner container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="6" fill="#1a3f6b"/>
+            <path d="M10 8L16 22L22 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>VryfID <span class="light">Insights</span></span>
+        </div>
+        <p class="footer-tagline">Research-driven analysis on rental fraud, tenant screening, and real estate security.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Topics</h4>
+        {topics.map(link => <a href={link.href}>{link.label}</a>)}
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        {company.map(link => (
+          <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+        ))}
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        {social.map(link => (
+          <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 VryfID Inc. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: var(--ink-20);
+    padding: 4rem 0 2rem;
+    margin-top: 4rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  .footer-logo .light {
+    font-weight: 400;
+    color: var(--ink-40);
+  }
+  .footer-tagline {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--ink-40);
+  }
+  .footer-col h4 {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-40);
+    margin-bottom: 1rem;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--ink-20);
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+    transition: color 0.15s;
+  }
+  .footer-col a:hover {
+    color: var(--white);
+    text-decoration: none;
+  }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1.5rem;
+  }
+  .footer-bottom p {
+    font-size: 0.8rem;
+    color: var(--ink-40);
+    margin: 0;
+  }
+  @media (max-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

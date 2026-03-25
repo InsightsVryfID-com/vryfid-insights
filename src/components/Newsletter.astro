@@ -1,0 +1,85 @@
+---
+
+---
+<section class="newsletter-section">
+  <div class="newsletter-card">
+    <h2>The Weekly Fraud Brief</h2>
+    <p>Get the latest rental fraud alerts, screening tips, and market intelligence delivered to your inbox every Thursday.</p>
+    <form class="newsletter-form" action="#" method="POST">
+      <input type="email" placeholder="Enter your email" required aria-label="Email address" />
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="newsletter-note">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<style>
+  .newsletter-section {
+    padding: 3rem 0;
+  }
+  .newsletter-card {
+    background: var(--white);
+    border: 1px solid var(--ink-10);
+    border-radius: 16px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .newsletter-card h2 {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .newsletter-card > p {
+    color: var(--ink-60);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 420px;
+    margin: 0 auto 0.75rem;
+  }
+  .newsletter-form input {
+    flex: 1;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--ink-20);
+    border-radius: 8px;
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .newsletter-form input:focus {
+    border-color: var(--accent);
+  }
+  .newsletter-form button {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--accent);
+    border: none;
+    padding: 0.65rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .newsletter-form button:hover {
+    background: var(--accent-light);
+  }
+  .newsletter-note {
+    font-size: 0.75rem;
+    color: var(--ink-40);
+    margin: 0;
+  }
+  @media (max-width: 480px) {
+    .newsletter-form { flex-direction: column; }
+    .newsletter-card { padding: 2rem 1.5rem; }
+  }
+</style>

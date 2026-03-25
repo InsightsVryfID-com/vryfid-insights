@@ -1,0 +1,240 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import RelatedArticles from '../components/RelatedArticles.astro';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  title: string;
+  description: string;
+  author: string;
+  pubDate: Date;
+  category: string;
+  tags: string[];
+  readTime: string;
+  featured: boolean;
+  sources?: { name: string; url: string; title: string }[];
+  slug: string;
+}
+
+const { title, description, author, pubDate, category, tags, readTime, sources, slug } = Astro.props;
+
+const categoryLabels: Record<string, string> = {
+  'fraud-alert': 'Fraud Alert',
+  'screening': 'Screening',
+  'guide': 'Guide',
+  'market-intel': 'Market Intel',
+  'legal': 'Legal & Compliance',
+  'research': 'Data & Research',
+};
+
+const authorTitle = author === 'Gabe Einhorn' ? 'Founder, VryfID' : 'VryfID Research Team';
+const initials = author === 'Gabe Einhorn' ? 'GE' : 'VR';
+const formattedDate = pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const allArticles = await getCollection('articles');
+const related = allArticles
+  .filter(a => a.id !== slug && a.data.category === category)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 2);
+---
+<BaseLayout title={`${title} | VryfID Insights`} description={description} ogType="article">
+  <!-- Article Schema -->
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": title,
+    "description": description,
+    "datePublished": pubDate.toISOString(),
+    "author": {
+      "@type": author === 'Gabe Einhorn' ? 'Person' : 'Organization',
+      "name": author,
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "VryfID",
+      "url": "https://vryfid.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://insights.vryfid.com/${slug}`
+    }
+  })} />
+
+  <article class={`article-page cat-${category}`}>
+    <div class="article-container">
+      <a href="/" class="back-link">← Back to Insights</a>
+
+      <div class="article-meta-top">
+        <span class="category-badge">{categoryLabels[category] || category}</span>
+      </div>
+
+      <h1 class="article-title">{title}</h1>
+
+      <div class="author-block">
+        <div class="author-avatar">{initials}</div>
+        <div class="author-info">
+          <span class="author-name">{author}</span>
+          <span class="author-role">{authorTitle}</span>
+        </div>
+        <div class="article-date-block">
+          <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+          <span class="read-time">{readTime}</span>
+        </div>
+      </div>
+
+      <div class="article-body">
+        <slot />
+      </div>
+
+      {sources && sources.length > 0 && (
+        <div class="sources-section">
+          <h3>Sources</h3>
+          <ul>
+            {sources.map((s) => (
+              <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}: {s.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {related.length > 0 && <RelatedArticles articles={related} />}
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-page {
+    padding: 2rem 0 4rem;
+  }
+  .article-container {
+    max-width: var(--article-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .back-link {
+    display: inline-block;
+    font-size: 0.875rem;
+    color: var(--ink-60);
+    margin-bottom: 2rem;
+    text-decoration: none;
+  }
+  .back-link:hover {
+    color: var(--accent);
+  }
+  .article-meta-top {
+    margin-bottom: 1rem;
+  }
+  .category-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    color: var(--cat-color);
+    background: var(--cat-bg);
+  }
+  .article-title {
+    font-size: 2.5rem;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+  .author-block {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--ink-10);
+    flex-wrap: wrap;
+  }
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .author-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .author-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .author-role {
+    font-size: 0.8rem;
+    color: var(--ink-60);
+  }
+  .article-date-block {
+    margin-left: auto;
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--ink-60);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .read-time {
+    font-size: 0.8rem;
+    color: var(--ink-40);
+  }
+  .article-body {
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  .article-body :global(h2) {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .article-body :global(h3) {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  .article-body :global(p:first-child) {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: var(--ink-80);
+  }
+  .sources-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--ink-10);
+  }
+  .sources-section h3 {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-60);
+    margin-bottom: 0.75rem;
+  }
+  .sources-section ul {
+    list-style: none;
+    padding: 0;
+  }
+  .sources-section li {
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+  }
+  @media (max-width: 768px) {
+    .article-title { font-size: 1.75rem; }
+    .article-date-block { margin-left: 0; text-align: left; }
+  }
+</style>

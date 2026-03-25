@@ -1,0 +1,147 @@
+---
+const navLinks = [
+  { label: 'Fraud Alerts', href: '/?cat=fraud-alert' },
+  { label: 'Guides', href: '/?cat=guide' },
+  { label: 'Market Intel', href: '/?cat=market-intel' },
+  { label: 'Research', href: '/?cat=research' },
+];
+---
+<header class="site-header">
+  <div class="header-inner container">
+    <a href="/" class="logo-link">
+      <div class="logo-mark">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="6" fill="#1a3f6b"/>
+          <path d="M10 8L16 22L22 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">VryfID <span class="logo-insights">Insights</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      {navLinks.map(link => (
+        <a href={link.href} class="nav-link">{link.label}</a>
+      ))}
+    </nav>
+
+    <a href="https://vryfid.com" class="cta-btn" target="_blank" rel="noopener noreferrer">
+      Get VryfID →
+    </a>
+
+    <button class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--ink-10);
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.95);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 64px;
+  }
+  .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+  .logo-insights {
+    font-weight: 400;
+    color: var(--ink-60);
+  }
+  .main-nav {
+    display: flex;
+    gap: 1.5rem;
+    margin-left: auto;
+  }
+  .nav-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-60);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-link:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--accent);
+    padding: 0.5rem 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .cta-btn:hover {
+    background: var(--accent-light);
+    text-decoration: none;
+    color: var(--white);
+  }
+  .mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .mobile-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 1px;
+  }
+  @media (max-width: 768px) {
+    .main-nav { display: none; }
+    .cta-btn { display: none; }
+    .mobile-toggle { display: flex; }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('.mobile-toggle');
+  const nav = document.querySelector('.main-nav');
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    if (nav) {
+      (nav as HTMLElement).style.display = expanded ? 'none' : 'flex';
+      (nav as HTMLElement).style.flexDirection = 'column';
+      (nav as HTMLElement).style.position = 'absolute';
+      (nav as HTMLElement).style.top = '64px';
+      (nav as HTMLElement).style.left = '0';
+      (nav as HTMLElement).style.right = '0';
+      (nav as HTMLElement).style.background = 'white';
+      (nav as HTMLElement).style.padding = '1rem 1.5rem';
+      (nav as HTMLElement).style.borderBottom = '1px solid var(--ink-10)';
+    }
+  });
+</script>

@@ -1,0 +1,119 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  author: string;
+  pubDate: Date;
+  category: string;
+  readTime: string;
+  slug: string;
+}
+
+const { title, description, author, pubDate, category, readTime, slug } = Astro.props;
+
+const categoryLabels: Record<string, string> = {
+  'fraud-alert': 'Fraud Alert',
+  'screening': 'Screening',
+  'guide': 'Guide',
+  'market-intel': 'Market Intel',
+  'legal': 'Legal & Compliance',
+  'research': 'Data & Research',
+};
+
+const formattedDate = pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+<a href={`/${slug}`} class={`article-card cat-${category}`}>
+  <div class="card-header"></div>
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="card-badge">{categoryLabels[category] || category}</span>
+      <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+    </div>
+    <h3 class="card-title">{title}</h3>
+    <p class="card-excerpt">{description}</p>
+    <div class="card-footer">
+      <span class="card-author">{author}</span>
+      <span class="card-readtime">{readTime}</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid var(--ink-10);
+  }
+  .article-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    text-decoration: none;
+  }
+  .card-header {
+    height: 6px;
+    background: var(--cat-gradient);
+  }
+  .card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .card-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 100px;
+    color: var(--cat-color);
+    background: var(--cat-bg);
+  }
+  .card-meta time {
+    font-size: 0.75rem;
+    color: var(--ink-40);
+  }
+  .card-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .card-excerpt {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-60);
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    font-size: 0.8rem;
+  }
+  .card-author {
+    font-weight: 500;
+    color: var(--ink-80);
+  }
+  .card-readtime {
+    color: var(--ink-40);
+  }
+</style>

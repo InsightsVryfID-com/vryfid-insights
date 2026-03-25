@@ -1,0 +1,134 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  author: string;
+  pubDate: Date;
+  category: string;
+  readTime: string;
+  slug: string;
+}
+
+const { title, description, author, pubDate, category, readTime, slug } = Astro.props;
+
+const categoryLabels: Record<string, string> = {
+  'fraud-alert': 'Fraud Alert',
+  'screening': 'Screening',
+  'guide': 'Guide',
+  'market-intel': 'Market Intel',
+  'legal': 'Legal & Compliance',
+  'research': 'Data & Research',
+};
+const formattedDate = pubDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+<a href={`/${slug}`} class={`featured-article cat-${category}`}>
+  <div class="featured-visual">
+    <div class="featured-gradient"></div>
+    <div class="featured-label">Featured</div>
+  </div>
+  <div class="featured-content">
+    <span class="featured-badge">{categoryLabels[category] || category}</span>
+    <h2 class="featured-title">{title}</h2>
+    <p class="featured-excerpt">{description}</p>
+    <div class="featured-meta">
+      <span class="featured-author">{author}</span>
+      <span class="sep">·</span>
+      <time datetime={pubDate.toISOString()}>{formattedDate}</time>
+      <span class="sep">·</span>
+      <span>{readTime}</span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .featured-article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    border: 1px solid var(--ink-10);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 3rem;
+  }
+  .featured-article:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    text-decoration: none;
+  }
+  .featured-visual {
+    position: relative;
+    min-height: 300px;
+    background: var(--cat-gradient);
+  }
+  .featured-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(26,63,107,0.9), rgba(37,99,168,0.7));
+  }
+  .featured-label {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    background: rgba(255,255,255,0.2);
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    backdrop-filter: blur(8px);
+  }
+  .featured-content {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .featured-badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    color: var(--cat-color);
+    background: var(--cat-bg);
+    margin-bottom: 1rem;
+  }
+  .featured-title {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .featured-excerpt {
+    font-size: 1rem;
+    color: var(--ink-60);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .featured-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-40);
+  }
+  .featured-author {
+    font-weight: 500;
+    color: var(--ink-80);
+  }
+  .sep { color: var(--ink-20); }
+  @media (max-width: 768px) {
+    .featured-article { grid-template-columns: 1fr; }
+    .featured-visual { min-height: 160px; }
+    .featured-content { padding: 1.5rem; }
+    .featured-title { font-size: 1.4rem; }
+  }
+</style>
